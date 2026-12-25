@@ -1,0 +1,70 @@
+/* ==========================================================
+   WebXFly: shown only when JavaScript is turned off.
+   Loaded inside <noscript>, so normal visitors never download it.
+   Gives the finished page with no animation: menu, hero text,
+   pricing and contact all visible and usable.
+   ========================================================== */
+
+/* the intro and motion-only pieces have nothing to do without scripts */
+.intro,
+.xfx,
+.loader,
+.loader__bar,
+.intro-btn,
+.cursor,
+.progress,
+.badge,
+.scroll-cue,
+.rail-wrap,
+.copy,
+.ind-foot,
+.ind-bar,
+.ghost-word {
+  display: none !important;
+}
+
+/* menu and hero in their finished state */
+.nav.is-hidden {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.hero .ghost,
+.hero .lead,
+.hero .actions,
+.hero .trust {
+  opacity: 1;
+  transform: none;
+}
+.hero .kicker span,
+.hero .title .line > span {
+  transform: none;
+}
+.hero .title em path {
+  stroke-dashoffset: 0;
+}
+
+/* blocks that normally fade in as you scroll */
+.reveal,
+.pr-head .pkick,
+.pr-head h2,
+.pr-head p,
+.pcard,
+.pcard li {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.wa-float {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* the sculpture sits below the text on phones */
+@media (max-width: 760px) {
+  .figure {
+    height: 42vh;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}

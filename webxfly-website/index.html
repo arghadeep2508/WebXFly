@@ -13,7 +13,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Link previews on WhatsApp / social. If you move to your own domain, update every webxfly.vercel.app on this page, in sitemap.xml and in robots.txt. -->
+  <!-- Open Graph / Twitter link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WebXFly">
   <meta property="og:locale" content="en_IN">
@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="Fast, mobile-friendly websites for small businesses. Fixed prices from ₹999, live in 2–7 days.">
   <meta name="twitter:image" content="https://webxfly.vercel.app/assets/og.jpg">
 
-  <!-- Structured data: helps Google show your business name, prices and contact in search -->
+  <!-- Structured data (schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,6 +97,7 @@
   <link rel="stylesheet" href="css/standout.css">
   <link rel="stylesheet" href="css/pricing.css">
   <link rel="stylesheet" href="css/site.css">
+  <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
 </head>
 <body>
 
@@ -122,17 +123,13 @@
   </header>
 
   <!-- ========== HERO ==========
-       Intro timeline (see js/hero.js):
-       0  loader counts 000 → 100
-       1  "WELCOME TO / WEBXFLY" rises in
-       2  WEB and FLY part, X becomes a giant outline, sculpture rises into the gap
-       3  wordmark leaves, sculpture glides right
-       4  headline, copy, buttons and nav settle in                                     -->
+       Intro (js/hero.js): X spins in its dial → impact → WEBXFLY forms →
+       WEB/FLY part around the sculpture → headline and menu settle in. -->
+  <main id="main">
   <section class="hero" id="hero">
 
-    <!-- Stage 0: VFX layer — dial rings, motion-trail X's, impact flash, shockwaves, sparks -->
+    <!-- Intro effects layer -->
     <div class="xfx" id="xfx" aria-hidden="true">
-      <!-- three layers so the spinning parts only rotate (cheap) instead of being redrawn every frame -->
       <svg class="xring xr-ticks" viewBox="0 0 100 100"><circle class="ticks" cx="50" cy="50" r="49" pathLength="120"/></svg>
       <svg class="xring xr-arc" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" pathLength="1"/></svg>
       <svg class="xring xr-orb" viewBox="0 0 100 100"><circle class="tail" cx="50" cy="50" r="45" pathLength="1"/><circle class="dot" cx="50" cy="5" r="1.6"/></svg>
@@ -141,7 +138,7 @@
       <div class="xsparks" id="xsparks"></div>
     </div>
 
-    <!-- Stage 1–3: wordmark -->
+    <!-- Intro wordmark -->
     <div class="intro" id="intro" aria-hidden="true">
       <div class="intro__welcome" id="welcome"></div>
       <div class="intro__word" id="word"></div>
@@ -150,7 +147,7 @@
     <!-- Faint outlined wordmark behind the settled sculpture -->
     <div class="ghost" id="ghost" aria-hidden="true">WEB<i>X</i>FLY</div>
 
-    <!-- Stage 4: content -->
+    <!-- Hero content -->
     <div class="hero__content">
       <p class="kicker"><span>WEB DESIGN AGENCY · INDIA</span></p>
       <h1 class="title">
@@ -228,10 +225,8 @@
     <div class="so-stage">
   
       <div class="scene" id="scene">
-        <!-- CROWD PLATE — placeholder illustration; swap crowd-back.webp / crowd-front.webp for a licensed photo -->
         <img class="plate back" src="assets/crowd-back.webp" alt="A cinema audience, all looking the same way" width="2560" height="1440" loading="lazy" decoding="async">
   
-        <!-- the one that's yours -->
         <div class="hero-fig" id="fig">
           <span class="pool" id="pool"></span>
           <span class="glow" id="glow"></span>
@@ -241,7 +236,6 @@
           <span class="mark" id="mark"><img src="assets/logo-120.webp" alt="WebXFly" width="120" height="120" loading="lazy" decoding="async"></span>
         </div>
   
-        <!-- near rows sit in front, so the figure looks seated in the crowd -->
         <img class="plate front" src="assets/crowd-front.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async">
       </div>
   
@@ -262,7 +256,7 @@
   </section>
 
 
-  <!-- ========== PRICING — the only place money appears on the site ========== -->
+  <!-- ========== 02 · PRICING ========== -->
   <section class="pr-pin" id="prPin" data-at="0.62">
     <div class="pr-stage">
       <div class="pr-head">
@@ -274,7 +268,7 @@
       <div class="pcards" id="pcards">
         <article class="pcard">
           <p class="pname">Basic Plan</p>
-          <p class="price"><span class="r" data-n="999">₹0</span> – <span data-n="1499">₹0</span></p>
+          <p class="price"><span class="r" data-n="999">₹999</span> – <span data-n="1499">₹1,499</span></p>
           <p class="blurb">Perfect for getting started online.</p>
           <ul>
             <li><i>✓</i><span><span class="nw">1-Page</span> Website (Landing Page)</span></li>
@@ -289,7 +283,7 @@
         <article class="pcard feat">
           <span class="pbadge">Most Popular</span>
           <p class="pname">Standard Plan</p>
-          <p class="price"><span class="r" data-n="1999">₹0</span> – <span data-n="2499">₹0</span></p>
+          <p class="price"><span class="r" data-n="1999">₹1,999</span> – <span data-n="2499">₹2,499</span></p>
           <p class="blurb">Ideal for growing businesses.</p>
           <ul>
             <li><i>✓</i>3–4 Pages Website</li>
@@ -304,7 +298,7 @@
 
         <article class="pcard">
           <p class="pname">Pro Plan</p>
-          <p class="price"><span class="r" data-n="2999">₹0</span> – <span data-n="3499">₹0</span></p>
+          <p class="price"><span class="r" data-n="2999">₹2,999</span> – <span data-n="3499">₹3,499</span></p>
           <p class="blurb">Best for maximum impact &amp; leads.</p>
           <ul>
             <li><i>✓</i>5–7 Pages Website</li>
@@ -357,6 +351,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ========== CONTACT / FOOTER ========== -->
   <footer class="ft" id="contact" data-dark>
@@ -421,7 +417,7 @@
     </div>
   </footer>
 
-  <!-- floating WhatsApp button — appears once the intro has finished -->
+  <!-- Floating WhatsApp button -->
   <a class="wa-float" id="waFloat" href="https://wa.me/918609894860?text=Hi%20WebXFly%21%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" aria-label="Chat with WebXFly on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.5-2.3.2-2.6-.8-4.7-2.9-5.5-5.5-.3-.9-.1-1.7.1-2.3Z" fill="currentColor"/></svg></a>
 
   <script src="js/mail.js"></script>
