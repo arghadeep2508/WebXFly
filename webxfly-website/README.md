@@ -21,12 +21,13 @@ webxfly-website/
 │   ├── standout.css      "Stand out from the noise" section
 │   ├── pricing.css       Pricing + footer
 │   ├── site.css          Site-wide extras (WhatsApp button, progress bar, accessibility)
-│   └── legal.css         Privacy / Terms / 404 pages
+│   ├── legal.css         Privacy / Terms / 404 pages
+│   └── noscript.css      Finished page for visitors with JavaScript turned off
 │
 ├── js/
 │   ├── motion.js         One shared animation loop for the whole page (load first)
 │   ├── hero.js           Opening intro animation
-│   ├── industries.js     "Who we build for" scroll animation
+│   ├── industries.js     "Who we build for" carousel (swipe / drag / arrows / keys)
 │   ├── standout.js       "Stand out" scroll animation
 │   ├── pricing.js        Pricing cards animation
 │   └── mail.js           Builds the email address in the browser (anti-spam)
@@ -109,3 +110,29 @@ Every time you push a change to GitHub, Vercel redeploys automatically.
 ---
 
 © 2026 WebXFly Web Agency. All rights reserved.
+
+---
+
+## Security
+
+The site is static, so there is no server code, database, login or form that can be attacked. Hardening lives in `vercel.json`:
+
+- **Content-Security-Policy:** only this site's own scripts, styles, fonts and images can load. No inline scripts or inline styles are allowed, and the site can't be framed (protects against clickjacking).
+- **HSTS** (HTTPS only, 2 years), `nosniff`, `X-Frame-Options: DENY`, strict `Referrer-Policy`, `Cross-Origin-Opener/Resource-Policy`, and a `Permissions-Policy` that turns off camera, microphone, location and payments.
+- **No third-party code:** fonts are self-hosted and there are no analytics or trackers. All outside links open with `rel="noopener noreferrer"`.
+- **Email address:** it isn't in the HTML, so spam bots can't scrape it. `js/mail.js` builds it in the browser.
+- **Keep inline styles out:** don't add `style="…"` attributes or `<style>` blocks, because the policy blocks them. Put styles in the CSS files, or set them from JS with `element.style.setProperty(...)`.
+
+## Code checks (before every push)
+
+```bash
+npx eslint js/                        # JavaScript bugs
+npx prettier --check "js/*.js" "css/*.css"
+npx html-validate *.html              # HTML validity
+```
+
+## Maintenance notes
+
+- **Own domain:** if you move off `webxfly.vercel.app`, replace that address in `index.html` (canonical, Open Graph, structured data), `privacy.html`, `terms.html`, `sitemap.xml` and `robots.txt`.
+- **Crowd image:** `crowd-back.webp` and `crowd-front.webp` are original illustrations. To use a photo instead, use one you have a licence for, and keep the same file names and size (2560×1440).
+

@@ -4,7 +4,8 @@
   document.querySelectorAll('[data-mail]').forEach(function (el) {
     var addr = el.getAttribute('data-mail').split('|').reverse().join('@');
     var subject = el.getAttribute('data-subject');
-    if (el.tagName === 'A') el.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+    if (el.tagName === 'A')
+      el.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
     var out = el.querySelector('[data-mail-text]');
     if (out) out.textContent = addr;
   });
